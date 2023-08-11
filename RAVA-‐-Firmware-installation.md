@@ -1,6 +1,10 @@
-## Compiling the Firmware
+## Compiling
 
-## Uploading the Firmware
+[VSCode](https://code.visualstudio.com/)
+
+[PlatformIO](https://platformio.org/) plugin.
+
+## Uploading
 
 ### Linux
 
