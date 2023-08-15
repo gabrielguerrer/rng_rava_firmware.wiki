@@ -1,7 +1,7 @@
 ## Compiling
 
 The RAVA's firmware is developed and compiled using Visual Studio Code ([VSCode](https://code.visualstudio.com/)) in conjunction with the [PlatformIO](https://platformio.org/) plugin.
-* Instructions to [install VS Code](https://code.visualstudio.com/docs/setup/setup-overview)
+* Instructions to [install VS Code](https://code.visualstudio.com/docs/setup/setup-overview) in different OS
 * Instructions to [install PlatformIO](https://platformio.org/install/ide?install=vscode)
 
 To compile the RAVA's firmware
@@ -30,12 +30,14 @@ Instructions for different operating systems are outlined below. They all assume
 
 To upload the firmware, we rely on [AVRDUDE](https://github.com/avrdudes/avrdude/), an open-source software designed to manipulate on-chip memories.  
 * On a Debian based Linux OS, AVRDUDE can be installed with `sudo apt install avrdude`
-* On MacOs [install Homebrew](https://brew.sh/), then run `brew install avrdude`
+* On MacOs first [install Homebrew](https://brew.sh/). Then, install AVRDUDE with `brew install avrdude`
 
 The AVRDUDE command to upload the firmware to a RAVA device connected to the USB port is  
 `avrdude -v -c flip1 -p m32u4 -P usb -U flash:w:/path_to_the/firmware.hex`
 
 ### Windows
+
+Since I haven't managed uploading the
 
 [Flip software](https://www.microchip.com/en-us/development-tool/flip)
 
