@@ -15,6 +15,8 @@ To compile the RAVA's firmware
 
 Upon successful completion, the compilation generates a `firmware.hex` file, found within the `.pio/build/micro/` directory situated within the RAVA firmware's main folder.
 
+As an alternative to compiling the firmware source code, users can directly download the pre-compiled firmware.hex file from this repository. 
+
 ## Uploading
 
 The RAVA's bootloader code must be initiated to enable a firmware update via the USB port.
@@ -24,8 +26,6 @@ If successful, the bootloader initialization results in the operational system d
 
 Instructions for uploading the firmware binary on various OS are detailed below.
 They all assume a RAVA device connected to the USB port running the bootloader code.
-
-As an alternative to compiling the firmware source code, users can directly download the pre-compiled firmware.hex file from this repository. 
 
 ### Linux and MacOs
 
