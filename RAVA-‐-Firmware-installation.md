@@ -22,8 +22,10 @@ The bootloader is evoked upon a hardware reset, which involves delivering a 0V p
 A simple method to achieve this is by utilizing a metallic tool to establish a momentary connection between the GND and RST pins on a powered device.
 If successful, the bootloader initialization results in the operational system detecting a new device named "ATm32U4DFU".
 
-Alternatively, users can download the pre-compiled `firmware.hex` code from this repository and manually upload it to their device.  
-Instructions for different operating systems are outlined below. They all assume a RAVA device connected to the USB port running the bootloader code.
+Instructions for uploading the firmware binary on various OS are detailed below.
+They all assume a RAVA device connected to the USB port running the bootloader code.
+
+As an alternative to compiling the firmware source code, users can directly download the pre-compiled firmware.hex file from this repository. 
 
 ### Linux and MacOs
 
@@ -37,7 +39,7 @@ Then, get AVRDUDE with `brew install avrdude`
 The AVRDUDE command to upload the firmware to a RAVA device connected to the USB port is  
 `avrdude -v -c flip1 -p m32u4 -P usb -U flash:w:/path_to_the/firmware.hex`
 
-Once AVRDUDE is installed, it is possible to upload the firmware using VS Code in conjunction with the PlatformIO plugin.
+Once AVRDUDE is installed, it is also possible to upload the firmware using VS Code in conjunction with the PlatformIO plugin.
 To achieve this, open the firmware's folder in VS Code, click on the PlatformIO icon, and choose the "Upload" option.
 
 ### Windows
