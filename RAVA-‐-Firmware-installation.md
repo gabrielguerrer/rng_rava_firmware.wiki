@@ -59,5 +59,4 @@ Within the FLIP program, proceed as follows
 A message "AtLibUsbDfu.dll not found" indicates that the Atm32U4DFU driver wasn't properly installed
 * Click on File -> Load HEX File and choose the firmware.hex file to be uploaded
 * Click the Run button inside the Operations Flow frame
-
-A successful upload is indicated by the appearance of green circles next to the Erase, Blank Check, Program, and Verify labels.
+* A successful upload is indicated by the appearance of green circles next to the Erase, Blank Check, Program, and Verify labels.
