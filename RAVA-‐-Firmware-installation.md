@@ -15,7 +15,7 @@ To compile the RAVA's firmware
 
 Upon successful completion, the compilation generates a `firmware.hex` file, found within the `.pio/build/micro/` directory situated within the RAVA firmware's main folder.
 
-As an alternative to compiling the firmware source code, users can directly download the pre-compiled firmware.hex file from this repository. 
+As an alternative to compiling the firmware source code, users can directly download the pre-compiled `firmware.hex` file from this repository. 
 
 ## Uploading
 
