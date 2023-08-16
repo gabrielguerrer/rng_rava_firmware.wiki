@@ -17,8 +17,8 @@ Upon successful completion, the compilation generates a `firmware.hex` file, fou
 
 ## Uploading
 
-The RAVA's device bootloader code must be initiated to enable a firmware update via the USB port.
-The bootloader is evoked upon a hardware reset, which involves delivering a 0V pulse to the RST port. 
+The RAVA's bootloader code must be initiated to enable a firmware update via the USB port.
+The bootloader is evoked upon a MCU's hardware reset, which involves delivering a 0V pulse to the RST port. 
 A simple method to achieve this is by utilizing a metallic tool to establish a momentary connection between the GND and RST pins on a powered device.
 If successful, the bootloader initialization results in the operational system detecting a new device named "ATm32U4DFU".
 
@@ -49,14 +49,14 @@ Despite multiple attempts, I haven't managed using AVRDUDE with flip1 programmer
 An alternative approach is to use Microchip's [Flip software](https://www.microchip.com/en-us/development-tool/flip) and its Java GUI interface. Download FLIP (with JRE included if you don't have the Java runtime yet) and install it.
 Next, update the Atm32U4DFU driver by 
 
-* Opening the Device Manager and locating the Atm32U4DFU device under the Other Devices category
-* Right-click on the Atm32U4DFU device and choose Update. In the subsequent window, opt for Browse my computer
-* Select the folder `C:\Program Files (x86)\Atmel\Flip 3.4.7\usb` and click Next
+* Opening the Device Manager and locating the Atm32U4DFU device under the "Other Devices" category
+* Right-click on the Atm32U4DFU device and choose "Update". In the subsequent window, opt for "Browse my computer"
+* Select the folder `C:\Program Files (x86)\Atmel\Flip 3.4.7\usb` and click "Next"
 
 Within the FLIP program, proceed as follows
-* Click on Device -> Select and choose ATMega32u4
-* Navigate to Settings -> Communication -> USB. In the new window, click on the Open button.  
+* Click on Device -> Select and choose "ATMega32u4"
+* Navigate to Settings -> Communication -> USB. In the new window, click on the "Open" button.  
 A message "AtLibUsbDfu.dll not found" indicates that the Atm32U4DFU driver wasn't properly installed
 * Click on File -> Load HEX File and choose the firmware.hex file to be uploaded
-* Click the Run button inside the Operations Flow frame
+* Click the "Run" button inside the "Operations Flow" frame
 * A successful upload is indicated by the appearance of green circles next to the Erase, Blank Check, Program, and Verify labels.
