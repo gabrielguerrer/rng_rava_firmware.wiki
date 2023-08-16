@@ -7,13 +7,11 @@ Instructions to [install VS Code](https://code.visualstudio.com/docs/setup/setup
 Instructions to [install PlatformIO](https://platformio.org/install/ide?install=vscode)
 * In Linux, python3-venv is required. Install it with `sudo apt install python3-venv`
 
-
 To compile the RAVA's firmware
 * Download the intended version from this repository
 * Launch VS Code and navigate to File -> Open Folder. Select the directory corresponding to the RAVA firmware
 * If opening the project for the first time, PlatformIO will download the required dependencies
 * Click on the PlatformIO icon in the left-hand toolbar of VS Code and choose the "Build" option
-
 
 Upon successful completion, the compilation generates a `firmware.hex` file, found within the `.pio/build/micro/` directory situated within the RAVA firmware's main folder.
 
@@ -30,6 +28,7 @@ Instructions for different operating systems are outlined below. They all assume
 ### Linux and MacOs
 
 To upload the firmware, we rely on [AVRDUDE](https://github.com/avrdudes/avrdude/), an open-source software designed to manipulate on-chip memories.  
+
 * On a Debian based Linux OS, AVRDUDE can be installed with `sudo apt install avrdude`  
 Depending on your distribution, you may need to grant permission to utilize the USB port. For instance, in Ubuntu, this can be accomplished by including your user in the dialout group with `sudo usermod -a -G dialout $USER`
 * On a MacOs, start by installing the package management system [Homebrew](https://brew.sh/), which also installs the Xcode command line tools (xcode-select)  
@@ -43,7 +42,7 @@ To achieve this, open the firmware's folder in VS Code, click on the PlatformIO 
 
 ### Windows
 
-Despite multiple attempts, I haven't managed using AVRDUDE to upload the RAVA's firmware on Windows. If you know how to, please let me know.
+Despite multiple attempts, I haven't managed using AVRDUDE with flip1 programmer to upload the RAVA's firmware on Windows. If you know how to, please let me know.
 
 An alternative approach is to use Microchip's [Flip software](https://www.microchip.com/en-us/development-tool/flip) and its Java GUI interface. Download FLIP (with JRE included if you don't have the Java runtime yet) and install it.
 Next, update the Atm32U4DFU driver by 
