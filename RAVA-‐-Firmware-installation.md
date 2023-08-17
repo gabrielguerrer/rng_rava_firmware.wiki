@@ -33,8 +33,7 @@ To upload the firmware, we rely on [AVRDUDE](https://github.com/avrdudes/avrdude
 
 * On a Debian based Linux OS, AVRDUDE can be installed with `sudo apt install avrdude`  
 Depending on your distribution, you may need to grant permission to utilize the USB port. For instance, in Ubuntu, this can be accomplished by including your user in the dialout group with `sudo usermod -a -G dialout $USER`
-* On a macOs, start by installing the package management system [Homebrew](https://brew.sh/), which also installs the Xcode command line tools (xcode-select)  
-Then, get AVRDUDE with `brew install avrdude`
+* On a macOs, start by installing the package management system [Homebrew](https://brew.sh/), which also installs the Xcode command line tools (xcode-select). Then, get AVRDUDE with `brew install avrdude`
 
 The AVRDUDE command to upload the firmware to a RAVA device connected to the USB port is  
 `avrdude -v -u -c flip1 -p m32u4 -P usb -U flash:w:/path_to_the/firmware.hex`
