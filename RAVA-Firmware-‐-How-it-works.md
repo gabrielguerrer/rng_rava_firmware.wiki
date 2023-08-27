@@ -36,6 +36,10 @@ https://docs.arduino.cc/learn/programming/bit-math
 AVR GCC online disassembler
 https://godbolt.org/
 
+Books
+* J. Clark Scott, But How Do It Know? - The Basic Principles of Computers for Everyone
+ https://www.amazon.com/But-How-Know-Principles-Computers-ebook/dp/B00F25LEVC
+
 ## RAVA
 
 ### Startup
