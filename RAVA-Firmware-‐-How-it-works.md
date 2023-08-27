@@ -30,6 +30,12 @@ C++ Language Tutorials
 Nick Gammon tutorials
 http://www.gammon.com.au/forum/index.php?bbtopic_id=123
 
+Bit math tutorial
+https://docs.arduino.cc/learn/programming/bit-math
+
+AVR GCC online disassembler
+https://godbolt.org/
+
 ## RAVA
 
 ### Startup
