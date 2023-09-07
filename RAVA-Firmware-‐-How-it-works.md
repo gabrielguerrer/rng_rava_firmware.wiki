@@ -1,3 +1,20 @@
+## Base
+
+avr-libc is a Free Software project whose goal is to provide a high quality C library for use with GCC on Atmel AVR microcontrollers.
+Together, avr-binutils, avr-gcc, and avr-libc form the heart of the Free Software toolchain for the Atmel AVR microcontrollers.
+
+https://www.nongnu.org/avr-libc/
+
+* [reference](https://www.nongnu.org/avr-libc/user-manual/modules.html)
+* [user's manual](https://www.nongnu.org/avr-libc/user-manual/pages.html)
+
+Arduino library
+
+* [reference](https://www.arduino.cc/reference/en/)
+* [libraries](https://www.arduino.cc/reference/en/libraries/)
+
+
+
 ## Overview
 
 Setup followed by loop
@@ -10,7 +27,9 @@ RNG configures timers 0, 1 and 3
 
 LED configures the WDT
 
-Configuration
+It is possible to enable and disable specific modules in rava_config.h
+As those are proprocessor changes, those options act in the firmware size.
+Hence, if the user wants to develop new capabilities or interface with another devices, its possible to save size.
 
 ### Loop
 
@@ -35,6 +54,8 @@ Its important to say that the device never sends data on its own. It always foll
 
 ## Randomness generation
 
+## Health tests
+
 ## LED
 
 ## LAMP
@@ -43,25 +64,9 @@ Its important to say that the device never sends data on its own. It always foll
 
 
 
-## Base
 
-avr-libc is a Free Software project whose goal is to provide a high quality C library for use with GCC on Atmel AVR microcontrollers.
-Together, avr-binutils, avr-gcc, and avr-libc form the heart of the Free Software toolchain for the Atmel AVR microcontrollers.
-
-https://www.nongnu.org/avr-libc/
-
-* [reference](https://www.nongnu.org/avr-libc/user-manual/modules.html)
-* [user's manual](https://www.nongnu.org/avr-libc/user-manual/pages.html)
-
-Arduino library
-
-* [reference](https://www.arduino.cc/reference/en/)
-* [libraries](https://www.arduino.cc/reference/en/libraries/)
 
 ##  Libraries
-
-Arduino FreeRTOS
-https://github.com/feilipu/Arduino_FreeRTOS_Library
 
 FastLED
 https://fastled.io/
@@ -81,17 +86,8 @@ https://docs.arduino.cc/learn/programming/bit-math
 AVR GCC online disassembler
 https://godbolt.org/
 
+microchip studio
+
 Books
 * J. Clark Scott, But How Do It Know? - The Basic Principles of Computers for Everyone
  https://www.amazon.com/But-How-Know-Principles-Computers-ebook/dp/B00F25LEVC
-
-## RAVA
-
-### Startup
-
-### Tasks
-
-### RNG
-
-### RNG Health
-
