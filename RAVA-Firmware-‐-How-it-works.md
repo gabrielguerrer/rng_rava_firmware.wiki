@@ -1,3 +1,43 @@
+## Overview
+
+Setup followed by loop
+
+### Setup
+
+PWM configures timer 4
+
+RNG configures timers 0, 1 and 3
+
+LED configures the WDT
+
+Configuration
+
+### Loop
+
+## Communication protocol
+
+Comm header packets size of 8 bytes.
+The first byte is always '$' , translates to the byte 0b00100100, and marks the comm start.
+The second byte represents the specific command.
+The remaining bytes, represent payload data that vary according to the command.
+
+The serial listening asks if a byte is available and test it to see if it mathes the message start byte.
+If so, it reads the next 7 bytes, finding the command id and its data payload.
+Depending on the comm id, it may read more extra bytes.
+It then takes some action according to the user request.
+It may send data back as requested, or perform an action.
+Its important to say that the device never sends data on its own. 
+
+## Randomness generation
+
+## LED
+
+## LAMP
+
+## Peripherals
+
+
+
 ## Base
 
 avr-libc is a Free Software project whose goal is to provide a high quality C library for use with GCC on Atmel AVR microcontrollers.
