@@ -16,17 +16,22 @@ Configuration
 
 ## Communication protocol
 
+leader / follower design
+
 Comm header packets size of 8 bytes.
 The first byte is always '$' , translates to the byte 0b00100100, and marks the comm start.
 The second byte represents the specific command.
-The remaining bytes, represent payload data that vary according to the command.
+The remaining bytes, represent header payload data that vary according to the command.
 
-The serial listening asks if a byte is available and test it to see if it mathes the message start byte.
+The serial listening asks if a byte is available and test it to see if it matches the message start byte.
 If so, it reads the next 7 bytes, finding the command id and its data payload.
-Depending on the comm id, it may read more extra bytes.
-It then takes some action according to the user request.
-It may send data back as requested, or perform an action.
-Its important to say that the device never sends data on its own. 
+Depending on the comm id, it may read more extra bytes where the quantity is informed in the header.
+
+It is not possible to use a message end character as the device produces random bytes, sometimes they would match such character.
+So the message size is more fundamental.
+
+It then takes some action according to the user request, maybe sending data back depending on the command.
+Its important to say that the device never sends data on its own. It always follows the leader commands.
 
 ## Randomness generation
 
