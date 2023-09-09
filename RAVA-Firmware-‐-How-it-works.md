@@ -33,7 +33,34 @@ Hence, if the user wants to develop new capabilities or interface with another d
 
 ### Loop
 
-## Communication protocol
+## rava_firmware
+
+This is the main file that orchestrates the RAVA's firmware functioning. Its core 
+operations are outlined as follows:
+
+1. Setup: At the outset, the code initializes instances of various components in 
+accordance with the preprocessor variables specified in rava_config.h. Each component 
+class proceeds through its initialization routines to configure the microcontroller 
+(MCU) for its intended functionality. Some classes retrieve their configuration 
+parameters from the device's EEPROM memory.
+
+2. Health Startup Tests: Following initialization, startup tests are conducted to
+assess the randomness quality. In the event of a test failure, the code enters a 
+loop, invoking task_health_startup_failed() to report the problem. During this state, 
+entropy generation is suspended until the health-related issues are resolved.
+
+3. Command Processing: Assuming the startup tests succeed, the code enters a loop 
+within task_serial_read(). This function monitors the serial interface for incoming 
+commands from a leader device. Each received command initiates a specific action, 
+which may or may not involve sending information back to the leader device.
+
+Command identification codes are defined in rava_comm.h, and categorized into distinct 
+groups, each associated with a specific source file and header. These categories 
+encompass device, eeprom, pwm, rng, health, led, lamp, peripherals, and interfaces. 
+
+## rava_config
+
+## rava_comm
 
 leader / follower design
 
