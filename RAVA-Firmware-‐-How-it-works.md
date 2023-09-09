@@ -60,6 +60,18 @@ encompass device, eeprom, pwm, rng, health, led, lamp, peripherals, and interfac
 
 ## rava_config
 
+The configuration file serves three primary purposes by defining:
+
+1. USB parameters defining the values used by the operating system to identify the 
+device.
+
+2. Preprocessor directives enabling specific capabilities. By deactivating unnecessary 
+functionalities, users can reduce flash memory consumption. The space optimization 
+allows the users to incorporate additional code addressing their specific needs.
+
+3. Default EEPROM parameter values. Those values are used to repopulate the EEPROM
+in the event of a memory reset.
+
 ## rava_comm
 
 leader / follower design
