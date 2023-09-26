@@ -1,21 +1,42 @@
-## Base
+# Preliminaries
 
-avr-libc is a Free Software project whose goal is to provide a high quality C library for use with GCC on Atmel AVR microcontrollers.
-Together, avr-binutils, avr-gcc, and avr-libc form the heart of the Free Software toolchain for the Atmel AVR microcontrollers.
+## Foundation
 
-https://www.nongnu.org/avr-libc/
+The RAVA's firmware is developed in C++ language thanks to the [Free Software toolchain for the Atmel AVR microcontrollers](https://www.nongnu.org/avr-libc/) including avr-binutils, avr-gcc, and avr-libc.  
+For additional details, please refer to the  [avr-libc user's manual](https://www.nongnu.org/avr-libc/user-manual/index.html).
 
-* [reference](https://www.nongnu.org/avr-libc/user-manual/modules.html)
-* [user's manual](https://www.nongnu.org/avr-libc/user-manual/pages.html)
+The platform chosen for developing and compiling the Firmware code is [VSCode](https://code.visualstudio.com/) in conjunction with the [PlatformIO](https://platformio.org/) plugin.
 
-Arduino library
+## Libraries
 
-* [reference](https://www.arduino.cc/reference/en/)
-* [libraries](https://www.arduino.cc/reference/en/libraries/)
+At a higher level, the firmware employs the [Arduino library](https://www.arduino.cc/reference/en/). 
+Its main uses encompass the [Serial and Serial1](https://www.arduino.cc/reference/en/language/functions/communication/serial/) communication classes, along with the [delayMicroseconds()](https://www.arduino.cc/reference/en/language/functions/time/delaymicroseconds/) function.
+
+The firmware also utilizes the [FastLED](https://fastled.io/) library, providing support for LED modules that can be optionally connected to the circuit.
+
+## Resources
+
+Below, a material selection 
+To learn more about coding and electronics:
+
+* C++ Language Tutorials: [cplusplus.com](https://cplusplus.com/doc/tutorial/), [w3schools.com](https://www.w3schools.com/cpp/default.asp)
+
+* [Bit math tutorial](https://docs.arduino.cc/learn/programming/bit-math)
+
+* [Nick Gammon's electronics tutorials](http://www.gammon.com.au/forum/index.php?bbtopic_id=123)
+
+* [avr-gcc online disassembler](https://godbolt.org/)
+
+* Book: [But How Do It Know?]( https://www.amazon.com/But-How-Know-Principles-Computers-ebook/dp/B00F25LEVC) - The Basic Principles of Computers for Everyone, by J. Clark Scott
 
 
+# Firmware
 
 ## Overview
+
+
+
+The firmware code is documented, and the user can navigate through the header files for
 
 Setup followed by loop
 
@@ -102,31 +123,3 @@ Its important to say that the device never sends data on its own. It always foll
 ## Peripherals
 
 
-
-
-
-##  Libraries
-
-FastLED
-https://fastled.io/
-
-## Resources
-
-C++ Language Tutorials
-* [cplusplus.com](https://cplusplus.com/doc/tutorial/)
-* [w3schools.com](https://www.w3schools.com/cpp/default.asp)
-
-Nick Gammon tutorials
-http://www.gammon.com.au/forum/index.php?bbtopic_id=123
-
-Bit math tutorial
-https://docs.arduino.cc/learn/programming/bit-math
-
-AVR GCC online disassembler
-https://godbolt.org/
-
-microchip studio
-
-Books
-* J. Clark Scott, But How Do It Know? - The Basic Principles of Computers for Everyone
- https://www.amazon.com/But-How-Know-Principles-Computers-ebook/dp/B00F25LEVC
