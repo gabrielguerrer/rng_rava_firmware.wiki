@@ -1,23 +1,22 @@
-# Preliminaries
+## Preliminaries
 
-## Foundation
+### Foundation
 
 The RAVA's firmware is developed in C++ language thanks to the [Free Software toolchain for the Atmel AVR microcontrollers](https://www.nongnu.org/avr-libc/) including avr-binutils, avr-gcc, and avr-libc.  
 For additional details, please refer to the  [avr-libc user's manual](https://www.nongnu.org/avr-libc/user-manual/index.html).
 
-The platform chosen for developing and compiling the Firmware code is [VSCode](https://code.visualstudio.com/) in conjunction with the [PlatformIO](https://platformio.org/) plugin.
+The platform chosen for writing and compiling the Firmware code is [VSCode](https://code.visualstudio.com/) in conjunction with the [PlatformIO](https://platformio.org/) plugin.
 
-## Libraries
+### Libraries
 
 At a higher level, the firmware employs the [Arduino library](https://www.arduino.cc/reference/en/). 
 Its main uses encompass the [Serial and Serial1](https://www.arduino.cc/reference/en/language/functions/communication/serial/) communication classes, along with the [delayMicroseconds()](https://www.arduino.cc/reference/en/language/functions/time/delaymicroseconds/) function.
 
 The firmware also utilizes the [FastLED](https://fastled.io/) library, providing support for LED modules that can be optionally connected to the circuit.
 
-## Resources
+### Resources
 
-Below, a material selection 
-To learn more about coding and electronics:
+To delve deeper into the realms of coding and electronics:
 
 * C++ Language Tutorials: [cplusplus.com](https://cplusplus.com/doc/tutorial/), [w3schools.com](https://www.w3schools.com/cpp/default.asp)
 
@@ -30,29 +29,12 @@ To learn more about coding and electronics:
 * Book: [But How Do It Know?]( https://www.amazon.com/But-How-Know-Principles-Computers-ebook/dp/B00F25LEVC) - The Basic Principles of Computers for Everyone, by J. Clark Scott
 
 
-# Firmware
+## Firmware
 
-## Overview
+The firmware code incorporates a documentation section at the beginning of each header file, elucidating the module's purpose.  
+For a deeper understanding of the device's operation, users are encouraged to delve into the explanations, following the sequence of module and class initializations.
 
-
-
-The firmware code is documented, and the user can navigate through the header files for
-
-Setup followed by loop
-
-### Setup
-
-PWM configures timer 4
-
-RNG configures timers 0, 1 and 3
-
-LED configures the WDT
-
-It is possible to enable and disable specific modules in rava_config.h
-As those are proprocessor changes, those options act in the firmware size.
-Hence, if the user wants to develop new capabilities or interface with another devices, its possible to save size.
-
-### Loop
+Next, we illustrate the documentation of RAVA's main modules, starting with rava_firmware.
 
 ## rava_firmware
 
@@ -79,47 +61,10 @@ Command identification codes are defined in rava_comm.h, and categorized into di
 groups, each associated with a specific source file and header. These categories 
 encompass device, eeprom, pwm, rng, health, led, lamp, peripherals, and interfaces. 
 
-## rava_config
-
-The configuration file serves three primary purposes by defining:
-
-1. USB parameters defining the values used by the operating system to identify the 
-device.
-
-2. Preprocessor directives enabling specific capabilities. By deactivating unnecessary 
-functionalities, users can reduce flash memory consumption. The space optimization 
-allows the users to incorporate additional code addressing their specific needs.
-
-3. Default EEPROM parameter values. Those values are used to repopulate the EEPROM
-in the event of a memory reset.
-
 ## rava_comm
 
-leader / follower design
+## rava_timers
 
-Comm header packets size of 8 bytes.
-The first byte is always '$' , translates to the byte 0b00100100, and marks the comm start.
-The second byte represents the specific command.
-The remaining bytes, represent header payload data that vary according to the command.
+## rava_rng
 
-The serial listening asks if a byte is available and test it to see if it matches the message start byte.
-If so, it reads the next 7 bytes, finding the command id and its data payload.
-Depending on the comm id, it may read more extra bytes where the quantity is informed in the header.
-
-It is not possible to use a message end character as the device produces random bytes, sometimes they would match such character.
-So the message size is more fundamental.
-
-It then takes some action according to the user request, maybe sending data back depending on the command.
-Its important to say that the device never sends data on its own. It always follows the leader commands.
-
-## Randomness generation
-
-## Health tests
-
-## LED
-
-## LAMP
-
-## Peripherals
-
-
+## rava_health
