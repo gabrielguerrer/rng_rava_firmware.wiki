@@ -114,9 +114,11 @@ TIMER0 is also employed the Arduino library to provide functions such as micros(
 millis(), and delay(). The Timer0 setup is defined in the init() function of the 
 wiring.c file as follows:
 
-TCCR0A |= _BV(WGM01) | _BV(WGM00); // Fast PWM, TOP at 0xff  
+```
+TCCR0A |= _BV(WGM01) | _BV(WGM00); // Fast PWM, TOP at 0xff
 TCCR0B |= _BV(CS01) | _BV(CS00); // clk_IO / 64
 TIMSK0 |= _BV(TOIE0); // Overflow Int. Enable; Occurs every 256/(16M/64)s=1.024 ms
+```
 
 To broaden the circuit's application range, this functionality remains partially 
 undisturbed. For such, the timer 0 clock configuration is temporarily switched to 
