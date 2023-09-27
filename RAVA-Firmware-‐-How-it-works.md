@@ -36,7 +36,7 @@ For a deeper understanding of the device's operation, users are encouraged to de
 
 Next, we illustrate the documentation of RAVA's main modules, starting with rava_firmware.
 
-## rava_firmware
+### rava_firmware
 
 This is the main file that orchestrates the RAVA's firmware functioning. Its core 
 operations are outlined as follows:
@@ -61,10 +61,10 @@ Command identification codes are defined in rava_comm.h, and categorized into di
 groups, each associated with a specific source file and header. These categories 
 encompass device, eeprom, pwm, rng, health, led, lamp, peripherals, and interfaces. 
 
-## rava_comm
+### rava_comm
 
-## rava_timers
+### rava_timers
 
-## rava_rng
+### rava_rng
 
-## rava_health
+### rava_health
