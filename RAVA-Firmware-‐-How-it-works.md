@@ -31,7 +31,7 @@ To delve deeper into the realms of coding and electronics:
 
 ## Firmware
 
-The firmware code incorporates a documentation section at the beginning of each header file, elucidating the module's purpose.  
+The firmware code incorporates a documentation section at the beginning of each header file, elucidating the module's purpose.
 For a deeper understanding of the device's operation, users are encouraged to delve into the explanations, following the sequence of module and class initializations.
 
 Next, we illustrate the documentation of RAVA's main modules, starting with rava_firmware.
