@@ -243,7 +243,8 @@ Institute of Standards & Technology (NIST), 2018).
 Upon powering up the circuit, startup tests are executed by the HEALTH_STARTUP 
 class to assess the proper functioning of the noise sources. If the initial tests 
 are successful, the circuit becomes ready to receive commands and generate random 
-bytes; otherwise, it communicates the failure and rejects user commands.
+bytes; otherwise, it communicates the failure and rejects randomness generation 
+commands while in the task_health_startup_failed() loop.
 
 The startup tests evaluate the probability distributions of the 2-valued bits, 
 the 256-valued bytes, and the average pulse count numbers.
@@ -254,6 +255,8 @@ two NIST recommended tests: repetition count and adaptive proportion. The first
 detects catastrophic failures that may cause the noise source to become "stuck" 
 on a single output value for a long period. The second detects a loss of entropy 
 that might occur due to some physical failure or external factors affecting the 
-noise source. Continuous tests' errors do not disable the randomness generation. 
-Instead, users can request error information using the send_errors() function, 
-enabling them to take appropriate actions based on the failure rate.
+noise source. 
+
+Continuous tests' errors do not disable the randomness generation. Instead, users 
+can request error information using the send_errors() function, enabling them to 
+take appropriate actions based on the failure rate.
