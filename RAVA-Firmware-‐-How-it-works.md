@@ -22,20 +22,19 @@ To delve deeper into the realms of coding and electronics:
 
 * [Bit math tutorial](https://docs.arduino.cc/learn/programming/bit-math)
 
-* [Nick Gammon's electronics tutorials](http://www.gammon.com.au/forum/index.php?bbtopic_id=123)
-
-* [ATmega32u4 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf)
-
 * [avr-gcc online disassembler](https://godbolt.org/)
 
 * Book: [But How Do It Know?]( https://www.amazon.com/But-How-Know-Principles-Computers-ebook/dp/B00F25LEVC) - The Basic Principles of Computers for Everyone, by J. Clark Scott
 
+* [ATmega32u4 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf)
+
+* [Nick Gammon's electronics tutorials](http://www.gammon.com.au/forum/index.php?bbtopic_id=123)
 
 ## Firmware
 
 The firmware code includes a documentation section at the beginning of each header file, elucidating the module's purpose. To gain a deeper understanding of how the device operates, users are encouraged to explore the code and these explanations by following the sequence of module initializations within the setup() function from rava_firmware.
 
-Next, we illustrate the documentation of RAVA's main modules, starting with rava_firmware.
+Next, we display the documentation of RAVA's core modules related to entropy generation.
 
 ### rava_firmware
 
@@ -56,8 +55,7 @@ entropy generation is suspended until the health-related issues are resolved.
 3. Command Processing: Assuming the startup tests succeed, the code enters a loop 
 within task_serial_read(). This function monitors the serial interface for incoming 
 commands from a leader device. Each received command initiates a specific action, 
-which may or may not involve sending information back. The main command is 
-COMM_RNG_BYTES, which initiates the generation and transmission of random bytes.
+which may or may not involve sending information back. 
 
 Command identification codes are defined in rava_comm.h, and categorized into distinct 
 groups, each associated with a specific source file and header. These categories 
@@ -94,21 +92,19 @@ connection (class COMM_USB) and the USART interface (class COMM_SERIAL).
 
 ### rava_timers
 
-The ATmega32u4 microcontroller features four counter/timers (0, 1, 3, and 4) as 
-well as a watchdog timer. For an in-depth comprehension of their operations and 
-capabilities, refer to the microcontroller's [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf).
-
-In summary, the entropy generation within the RAVA circuit relies on timers 0, 1, 
-and 4. Timer 3 can be optionally employed to generate random bytes at predefined 
-intervals, or it can allocate its functionality to another application as needed. 
-The watchdog timer functions as a 60Hz clock, supporting the operations of the 
-LED and LAMP modules.
+The ATmega32u4 microcontroller features four counter/timers (0, 1, 3, and 4) and 
+a watchdog timer. The entropy generation within the RAVA circuit relies on timers 
+0 and 1 for pulse counting and on timer 4 for the PWM signal. Timer 3 can be 
+optionally employed to generate random bytes at predefined intervals or allocating 
+its functionality to another application related to rava_peripherals. The watchdog 
+timer functions as a 60Hz clock, supporting the operations of the LED and LAMP 
+modules.
 
 Next, a more detailed description of each timer class.
 
-**TIMER0** is employed to count digital pulses originating from the PD7 port, which 
-is connected to CMP2. This operation forms the foundation for producing entropy 
-within the randomness channel designated as "B".
+**TIMER0** is employed to count digital pulses originating from the PD7 port connected 
+to CMP2. This operation constitutes the foundation for generating entropy within 
+the randomness channel designated as "B".
 
 TIMER0 is also employed the Arduino library to provide functions such as micros(), 
 millis(), and delay(). The Timer0 setup is defined in the init() function of the 
@@ -121,28 +117,112 @@ TIMSK0 |= _BV(TOIE0); // Overflow Int. Enable; Occurs every 256/(16M/64)s=1.024 
 ```
 
 To broaden the circuit's application range, this functionality remains partially 
-undisturbed. For such, the timer 0 clock configuration is temporarily switched to 
-an external source during the random bit generation process, only to be reverted 
+undisturbed: During the random bit generation process, the timer 0 clock 
+configuration is temporarily switched to an external source, being reverted 
 to its original configuration upon task completion. 
 
-**TIMER1** is dedicated to count digital pulses originating from the PD6 port, which 
-is connected to CMP1. This operation forms the foundation for producing entropy 
-within the randomness channel designated as "A".
+**TIMER1** is dedicated to count digital pulses originating from the PD6 port connected 
+to CMP1. This operation constitutes the foundation for generating entropy within 
+the randomness channel designated as "A".
 
-**TIMER3** may be employed by the RNG module to produce and send bytes in a regular 
-interval, or it can be exposed as a peripheral for custom applications as PWM, 
-trigger output, and interrupt at a given interval -- see rava_peripherals.
+**TIMER3** may be employed by the RNG module to trigger the production and transmission 
+of random bytes in a regular interval, or it can be exposed as a peripheral for 
+custom applications as PWM, trigger output, and interrupt at a given interval 
+-- see rava_peripherals for more details.
 
-The maximum interval is 4194 ms, given by 2**16/(16M/1024).
+The maximum interval that can be achieved is 4194 ms, given by 2**16/(16M/1024).
 
 **TIMER4** is dedicated to provide the PWM signal used by the boost converter module 
 which converts the 5V USB input into a higher voltage used to create the avalanche 
-noise -- see rava_pwm.
+noise -- see rava_pwm for more details.
 
 It configures the PLL Postcaler Factor to run clk_USB and clk_TMR at 48MHz.
 
-**WDT** functions as a 60Hz clock -- see rava_led and rava_lamp. 
+**WDT** functions as a 60Hz clock -- see rava_led and rava_lamp for more details. 
+
+### rava_pwm
+
+The PWM module configures Timer4 to produce the PWM signal fed to the Boost 
+converter, the electronic module responsible for increasing the USB 5V input into 
+a higher voltage applied to the noise sources.
+
+The PWM configuration accepts two parameters: the PWM frequency and the PWM duty 
+cycle (ranging from 0 to 255). During initialization, these values are loaded from 
+EEPROM memory, but it is also possible to reconfigure them during runtime 
+without affecting the EEPROM values.
 
 ### rava_rng
+
+The RNG module coordinates pulse count measurements in the differential channels 
+outputs (V_CMP1 and V_CMP2) to generate and transmit random bits, bytes and integers.
+
+The RNG configuration uses the sampling interval parameter. During initialization, 
+the value is loaded from EEPROM memory, but it is also possible to reconfigure it 
+during runtime without affecting the EEPROM values.
+
+A single pulse count measurement proceeds in read_pulse_count() as:
+
+```
+// Reset counters  
+timer1->reset_counter();
+timer0->reset_counter();
+
+// Wait for the sampling interval
+delayMicroseconds(m_sampling_interval_us);
+
+// Measure counters
+*rng_a = timer1->read_counter();
+*rng_b = timer0->read_counter();
+```
+
+Where the variables rng_a and rng_b are assigned the pulse count measurements obtained 
+from the differential channels V_CMP1 and V_CMP2, respectively. The single bit 
+assignment in read_bit() then proceeds by:
+
+```
+// Bit value derives from count parity
+*rng_a = rng_a & 1;
+*rng_b = rng_b & 1;
+```
+
+This performs an AND bitwise operation to verify whether the least significant 
+bit of the pulse count is set to 1, indicating an odd number.
+Consequently, the variables rng_a and rng_b are assigned values of 1 or 0 based 
+on pulse counts' parity.
+
+The generation of a single byte in the read_byte() function is achieved by repeating
+the previous operations eight times, incrementing the i variable from 0 to 7, 
+and setting a 1 bit in the resultant byte if the pulse count is odd:
+
+```
+// If odd, enable the corresponding bit in the byte output
+if (rng_a & 1)
+  *rng_byte_a |= 1 << i;
+if (rng_b & 1)
+  *rng_byte_b |= 1 << i;
+```
+
+The function responsible for coordinating the generation and transmission of N 
+random bytes is send_bytes(). Although not essential due to the inherent output 
+quality, it provides the option to include a post-processing step with the following 
+algorithms:
+* Von Neumann
+* XOR
+* XOR a la Dichtl (Dichtl, Markus. "Bad and good ways of post-processing biased 
+  physical random numbers." Fast Software Encryption: 14th International Workshop, 
+  FSE 2007, Luxembourg, Luxembourg, March 26-28, 2007, Revised Selected Papers 14. 
+  Springer Berlin Heidelberg, 2007.)
+
+The RNG module includes the start_bytes_stream() function, which utilizes Timer3 
+to trigger the generation and transmission of a specific number of random bytes 
+at regular intervals. If the interval is set to 0, the RNG is dedicated to 
+producing randomness at its maximum throughput.
+
+Summarizing, the RNG class provides methods for generating and transmitting:
+* Single bits -- send_bits()
+* Pulse counts -- send_pulse_counts()
+* Random Bytes -- send_bytes()
+* Random bytes at regular intervals -- start_bytes_stream()
+* Random integers in a certain (min, max) interval -- send_int8s() and send_int16s()
 
 ### rava_health
