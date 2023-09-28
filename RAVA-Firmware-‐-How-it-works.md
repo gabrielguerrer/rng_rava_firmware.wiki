@@ -219,10 +219,13 @@ at regular intervals. If the interval is set to 0, the RNG is dedicated to
 producing randomness at its maximum throughput.
 
 Summarizing, the RNG class provides methods for generating and transmitting:
-* Single bits -- send_bits()
 * Pulse counts -- send_pulse_counts()
+* Single bits -- send_bits()
 * Random Bytes -- send_bytes()
 * Random bytes at regular intervals -- start_bytes_stream()
 * Random integers in a certain (min, max) interval -- send_int8s() and send_int16s()
+
+Where the generation of random floats in the (0, 1) interval is achieved in the 
+driver level by using random bytes as input.
 
 ### rava_health
