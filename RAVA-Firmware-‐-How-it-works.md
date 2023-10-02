@@ -191,15 +191,28 @@ Consequently, the variables rng_a and rng_b are assigned values of 1 or 0 based
 on pulse counts' parity.
 
 The generation of a single byte in the read_byte() function is achieved by repeating
-the previous operations eight times, incrementing the i variable from 0 to 7, 
-and setting a 1 bit in the resultant byte if the pulse count is odd:
+the previous operations eight times and setting a 1 bit in the resultant byte if 
+the pulse count is odd:
 
 ```
-// If odd, enable the corresponding bit in the byte output
-if (rng_a & 1)
-  *rng_byte_a |= 1 << i;
-if (rng_b & 1)
-  *rng_byte_b |= 1 << i;
+// Clear output bytes
+*rng_byte_a = 0;
+*rng_byte_b = 0;
+
+// Bits loop
+for (uint8_t i = 0; i < 8; i++)
+  {
+  ... // Pulse count measurements: rng_a, rng_b
+
+  // If odd, enable the corresponding bit in the byte output
+  if (rng_a & 1)
+    *rng_byte_a |= 1 << i;
+  if (rng_b & 1)
+    *rng_byte_b |= 1 << i;
+  }
+
+// Health monitoring
+rng_health_continuous->run_tests(rng_byte_a, rng_byte_b);
 ```
 
 Upon the completion of random bytes rng_byte_a and rng_byte_b, they are input 
