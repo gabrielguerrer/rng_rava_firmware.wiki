@@ -270,7 +270,8 @@ two NIST recommended tests: repetition count and adaptive proportion. The first
 detects catastrophic failures that may cause the noise source to become "stuck" 
 on a single output value for a long period. The second detects a loss of entropy 
 that might occur due to some physical failure or external factors affecting the 
-noise source. 
+noise source. The threshold values for both tests are selected to match a 
+probability of 2^-20 of occurring by chance.
 
 Continuous tests' errors do not disable the randomness generation. Instead, users 
 can request error information using the send_errors() function, enabling them to 
