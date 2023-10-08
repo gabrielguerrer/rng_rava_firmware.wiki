@@ -72,11 +72,10 @@ of 0 to 255, the use of message-ending characters is impractical. Instead, the
 communication protocol relies on fixed-size messages, including information about 
 the quantity of additional bytes when required. 
 
-All exchanges start with an 8-byte message header. The first byte always holds the 
-character '$' (00100100), signifying the start of the package. The second byte 
-encodes the command identification code, while the subsequent bytes house the payload 
-data. The payload content varies according to the specific command being executed.
-Data exchange adheres to the little-endian format.
+All exchanges start with an 8-byte message. The first byte holds the character '$' 
+(00100100), signifying the message start. The second byte encodes the command's 
+identification code, while the subsequent bytes house the command's specific data.
+It's important to note that data transmission follows the little-endian format.
 
 The device continuously scans its communication interfaces using the read_msg_header() 
 function. When a byte matching '$' is encountered, the next 7 bytes are promptly read
