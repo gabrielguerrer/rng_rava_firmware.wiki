@@ -9,11 +9,11 @@ Instructions to [install PlatformIO](https://platformio.org/install/ide?install=
 
 To compile the RAVA's firmware
 * Download the intended version from this repository
-* Launch VS Code and navigate to File -> Open Folder. Select the directory corresponding to the RAVA firmware
+* Launch VS Code and navigate to File -> Open Folder. Select the directory corresponding to the RAVA firmware version (the folder containing the platformio.ini file)
 * If opening the project for the first time, PlatformIO will download the required dependencies
 * Click on the PlatformIO icon in the left-hand toolbar of VS Code and choose the "Build" option
 
-Upon successful completion, the compilation generates a `firmware.hex` file, found within the `.pio/build/micro/` directory situated within the RAVA firmware's main folder.
+Upon successful completion, the compilation generates a `firmware.hex` file, found within the `.pio/build/micro/` directory situated within the RAVA's version folder.
 
 As an alternative to compiling the firmware source code, users can directly download the pre-compiled `firmware.hex` file from this repository. 
 
