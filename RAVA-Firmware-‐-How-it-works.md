@@ -239,10 +239,8 @@ Summarizing, the RNG class provides methods for generating and transmitting:
 * Single bits -- send_bits()
 * Random Bytes -- send_bytes()
 * Random bytes at regular intervals -- start_bytes_stream()
-* Random integers in a certain (min, max) interval -- send_int8s() and send_int16s()
-
-Where the generation of random floats in the (0, 1) interval is achieved in the 
-driver level by using random bytes as input.
+* Random integers in the [0, int_max) interval -- send_int8s() and send_int16s()
+* Random floats in the [0, 1) interval -- send_floats()
 
 ### rava_health
 
