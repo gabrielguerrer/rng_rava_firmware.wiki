@@ -10,7 +10,8 @@ The platform chosen for writing and compiling the Firmware code is [VSCode](http
 ### Libraries
 
 At a higher level, the firmware employs the [Arduino library](https://www.arduino.cc/reference/en/). 
-Its main uses encompass the [Serial and Serial1](https://www.arduino.cc/reference/en/language/functions/communication/serial/) communication classes, along with the [delayMicroseconds()](https://www.arduino.cc/reference/en/language/functions/time/delaymicroseconds/) function.
+Its main uses encompass the [Serial and Serial1](https://www.arduino.cc/reference/en/language/functions/communication/serial/) communication classes, along with the [delayMicroseconds()](https://www.arduino.cc/reference/en/language/functions/time/delaymicroseconds/) function. 
+For the ATmegaA32u4 microcontroller, the Serial class establishes a CDC communication protocol with the computer host. Both Linux and Windows come equipped with generic drivers for CDC, not requiring any specific driver software.
 
 The firmware also utilizes the [FastLED](https://fastled.io/) library, providing support for LED modules that can be optionally connected to the circuit.
 
@@ -29,6 +30,12 @@ To delve deeper into the realms of coding and electronics:
 * [ATmega32u4 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf)
 
 * [Nick Gammon's electronics tutorials](http://www.gammon.com.au/forum/index.php?bbtopic_id=123)
+
+* USB Resources
+  * [Microchip: How USB Works](https://microchipdeveloper.com/xwiki/bin/view/applications/usb/how-it-works/)
+  * [Usb.org: Defined Class Codes](https://www.usb.org/defined-class-codes)
+  * [Microsoft: USB serial driver (Usbser.sys)](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-driver-installation-based-on-compatible-ids)
+  * [Linux ACM driver v0.16](https://www.kernel.org/doc/html/v5.3/usb/acm.html)
 
 ## Firmware
 
@@ -63,9 +70,10 @@ encompass device, eeprom, pwm, rng, health, led, lamp, peripherals, and interfac
 
 ### rava_comm
 
-The comm module defines the communication protocol employed for controlling the
-RAVA device. It implements a leader/follower design, wherein a leader device initiates 
-communication by issuing requests that prompt the RAVA device to respond accordingly.
+The "comm" module defines the serial protocol utilized to control the RAVA device 
+through the CDC driver established by Arduino's Serial class. It implements a 
+leader/follower design, wherein a leader device initiates communication by issuing 
+requests that prompt the RAVA device to respond accordingly.
 
 Since the primary task of the device is to transmit random bytes within the range 
 of 0 to 255, the use of message-ending characters is impractical. Instead, the 
