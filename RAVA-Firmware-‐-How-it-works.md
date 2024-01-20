@@ -21,15 +21,15 @@ To delve deeper into the realms of coding and electronics:
 
 * C++ Language Tutorials: [cplusplus.com](https://cplusplus.com/doc/tutorial/), [w3schools.com](https://www.w3schools.com/cpp/default.asp)
 
-* [Bit math tutorial](https://docs.arduino.cc/learn/programming/bit-math)
-
 * [avr-gcc online disassembler](https://godbolt.org/)
-
-* Book: [But How Do It Know?]( https://www.amazon.com/But-How-Know-Principles-Computers-ebook/dp/B00F25LEVC) - The Basic Principles of Computers for Everyone, by J. Clark Scott
 
 * [ATmega32u4 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf)
 
 * [Nick Gammon's electronics tutorials](http://www.gammon.com.au/forum/index.php?bbtopic_id=123)
+
+* [Bit math tutorial](https://docs.arduino.cc/learn/programming/bit-math)
+
+* Book: [But How Do It Know?]( https://www.amazon.com/But-How-Know-Principles-Computers-ebook/dp/B00F25LEVC) - The Basic Principles of Computers for Everyone, by J. Clark Scott
 
 * USB Resources
   * [Microchip: How USB Works](https://microchipdeveloper.com/xwiki/bin/view/applications/usb/how-it-works/)
@@ -39,7 +39,7 @@ To delve deeper into the realms of coding and electronics:
 
 ## Firmware
 
-The firmware code includes a documentation section at the beginning of each header file, elucidating the module's purpose. To gain a deeper understanding of how the device operates, users are encouraged to explore the code and these explanations by following the sequence of module initializations within the setup() function from rava_firmware.
+The firmware code includes a documentation section at the beginning of each header file, elucidating the module's purpose. To gain a deeper understanding of how the device operates, users are encouraged to explore the code and these explanations by following the sequence of module initializations within the setup() function from rava_firmware.cpp.
 
 Next, we display the documentation of RAVA's core modules related to entropy generation.
 
