@@ -9,7 +9,7 @@ Instructions to [install PlatformIO](https://platformio.org/install/ide?install=
 
 To compile the RAVA's firmware
 * Download the intended version from this repository
-* Launch VS Code and navigate to File -> Open Folder. Select the directory corresponding to the RAVA firmware version (the folder containing the platformio.ini file)
+* Launch VS Code and navigate to File -> Open Folder. Select the directory containing the platformio.ini file
 * If opening the project for the first time, PlatformIO will download the required dependencies
 * Click on the PlatformIO icon in the left-hand toolbar of VS Code and choose the "Build" option
 
