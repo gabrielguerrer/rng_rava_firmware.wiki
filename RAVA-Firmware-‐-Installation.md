@@ -36,7 +36,9 @@ Depending on your distribution, you may need to grant permission to utilize the 
 * On a macOs, start by installing the package management system [Homebrew](https://brew.sh/), which also installs the Xcode command line tools (xcode-select). Then, get AVRDUDE with `brew install avrdude`
 
 The AVRDUDE command to upload the firmware to a RAVA device connected to the USB port is  
-`avrdude -v -u -c flip1 -p m32u4 -P usb -U flash:w:/path_to_the/firmware.hex`
+```
+avrdude -v -u -c flip1 -p m32u4 -P usb -U flash:w:/path_to_the/firmware.hex
+```
 
 Once AVRDUDE is installed, it is also possible to upload the firmware using VS Code in conjunction with the PlatformIO plugin.
 To achieve this, open the firmware's folder in VS Code, click on the PlatformIO icon, and choose the "Upload" option.
